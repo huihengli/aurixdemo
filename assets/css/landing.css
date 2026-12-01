@@ -452,3 +452,9 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   .confirm-card { margin-top: -30px; margin-right: 0; }
   .matrix { grid-template-columns: 44px repeat(3, minmax(0, 1fr)); }
 }
+
+/* GitHub 按钮（顶栏） */
+.lp-github { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: #0b1120; background: #e8eefc; border: 1px solid transparent; transition: background .2s, transform .2s, box-shadow .2s; }
+.lp-github:hover { text-decoration: none; background: #fff; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 255, 255, .15); }
+.lp-top.solid .lp-github { background: var(--text); color: var(--bg); }
+@media (max-width: 640px) { .lp-github { padding: 0 9px; } .lp-github span { display: none; } }
