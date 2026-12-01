@@ -1,0 +1,104 @@
+/* =========================================================
+   Aurix 金枢 · 首页滚动与鼠标特效
+   ========================================================= */
+body.landing { background: var(--bg); }
+.landing::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(760px 520px at calc(12% + var(--sp, 0) * 76%) 22%, rgba(47, 107, 255, .14), transparent 65%),
+    radial-gradient(620px 460px at calc(88% - var(--sp, 0) * 64%) 86%, rgba(255, 211, 106, .07), transparent 65%);
+}
+.landing .band.alt, .landing .numbers { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.landing .sec-head h2 { background: linear-gradient(92deg, var(--text) 35%, #9fbcff 75%, var(--gold-bright)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* 鼠标光晕 */
+.cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle, rgba(107, 155, 255, .10), rgba(107, 155, 255, .04) 35%, transparent 65%); mix-blend-mode: screen; opacity: 0; transition: opacity .4s; will-change: transform; }
+.cursor-glow.on { opacity: 1; }
+
+/* 卡片聚光 + 倾斜 */
+.spot { background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(107, 155, 255, .16), transparent 45%); }
+.spot:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+.tilt.tilting { transition: transform .08s linear, box-shadow .2s, border-color .2s; }
+
+/* HERO：粒子网络 + 视差 + 3D 倾斜 */
+.hero-net { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-copy { transform: translate3d(0, calc(var(--hy, 0) * 1px), 0); opacity: var(--ho, 1); will-change: transform, opacity; }
+.hero-visual { perspective: 1200px; transform: translate3d(0, calc(var(--vy, 0) * 1px), 0); opacity: var(--ho, 1); }
+.hero-stage { display: flex; flex-direction: column; gap: 18px; transform-style: preserve-3d; transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)); transition: transform .25s ease-out; }
+.hero-stage .confirm-card { animation: float3d 6s ease-in-out infinite; }
+@keyframes float3d { 0%, 100% { transform: translateZ(80px) rotate(1.2deg); } 50% { transform: translateZ(80px) rotate(1.2deg) translateY(-8px); } }
+.orb { translate: calc(var(--ox, 0) * 1px) calc(var(--oy, 0) * 1px); }
+
+/* 主线：滚动逐字点亮 */
+.manifesto { position: relative; height: 280vh; }
+.mf-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
+.mf-bg { position: absolute; top: 50%; left: 0; white-space: nowrap; pointer-events: none; font-size: clamp(90px, 13vw, 190px); font-weight: 900; letter-spacing: .04em; color: transparent; -webkit-text-stroke: 1px rgba(159, 188, 255, .09); transform: translate3d(calc(var(--mp, 0) * -45%), -50%, 0); }
+.mf-inner { position: relative; z-index: 2; width: 100%; }
+.mf-text { margin: 18px 0 34px; max-width: 1120px; font-size: clamp(28px, 4.2vw, 56px); line-height: 1.5; font-weight: 800; letter-spacing: .02em; }
+.mf-text .ch { color: rgba(228, 233, 242, .13); transition: color .3s, text-shadow .3s; }
+.mf-text .ch.on { color: var(--text); }
+.mf-text .ch.k.on { color: var(--c); text-shadow: 0 0 28px color-mix(in srgb, var(--c) 60%, transparent); }
+.mf-roles { display: flex; flex-wrap: wrap; gap: 12px; }
+.mf-roles span { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 15px; opacity: .2; transform: translateY(16px); transition: opacity .5s, transform .5s, border-color .5s, box-shadow .5s; }
+.mf-roles span b { color: var(--c); margin-right: 8px; }
+.mf-roles span.on { opacity: 1; transform: none; border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 34px color-mix(in srgb, var(--c) 20%, transparent); }
+.mf-q { margin: 32px 0 0; font-size: clamp(16px, 1.6vw, 20px); color: var(--muted); opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+.mf-q.on { opacity: 1; transform: none; }
+.mf-q strong { color: var(--gold-bright); }
+.mf-hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; letter-spacing: .3em; color: var(--muted); opacity: calc(1 - var(--mp, 0) * 5); }
+.mf-hint::after { content: ""; display: block; width: 1px; height: 34px; margin: 8px auto 0; background: linear-gradient(var(--muted), transparent); animation: hint 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
+
+/* 执行链路：滚动驱动（桌面） */
+.pin-hint { display: none; margin-left: auto; color: var(--brand); font-weight: 600; }
+.flow-sec.pinned { padding: 0; }
+.flow-sec.pinned .flow-pin { height: calc(100vh + 9 * 46vh); }
+.flow-sec.pinned .flow-sticky { position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h)); display: flex; align-items: center; }
+.flow-sec.pinned .flow-sticky > .wrap { width: 100%; }
+.flow-sec.pinned .sec-head { margin-bottom: 18px; }
+.flow-sec.pinned .pin-hint { display: inline; }
+.flow-detail { min-height: 250px; }
+.flow-detail.swap > * { animation: swapIn .45s cubic-bezier(.2, .8, .2, 1) both; }
+.flow-detail.swap > .fd-side { animation-delay: .07s; }
+@keyframes swapIn { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.fstep.cur .fs-dot::after { content: ""; position: absolute; inset: -8px; border-radius: 20px; border: 2px solid var(--who); opacity: 0; animation: ring 1.8s ease-out infinite; }
+@keyframes ring { 0% { opacity: .7; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.25); } }
+
+/* 场景：横向滚动（桌面） */
+.hs-sec.pinned { padding: 0; }
+.hs-sec.pinned .hs-sticky { position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.hs-sec.pinned .sec-head { margin-bottom: 26px; }
+.hs-sec.pinned .scn-grid { display: flex; gap: 24px; width: max-content; padding: 20px max(40px, calc((100vw - 1200px) / 2 + 40px)); transform: translate3d(calc(var(--hx, 0) * -1px), 0, 0); will-change: transform; }
+.hs-sec.pinned .scn { width: 380px; flex: none; min-height: 340px; transition: box-shadow .2s, border-color .2s, opacity .3s; }
+.hs-bar { display: none; height: 3px; margin-top: 26px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.hs-sec.pinned .hs-bar { display: block; }
+.hs-bar span { display: block; height: 100%; width: calc(var(--hp, 0) * 100%); background: linear-gradient(90deg, var(--brand), var(--gold-bright)); }
+
+/* 进场：模糊淡入 + 交错 */
+.reveal { filter: blur(8px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1), filter .8s ease; }
+.reveal.in { filter: none; }
+.hs-sec.pinned .scn.reveal { filter: none; transform: none; opacity: 1; }
+.def-grid .layer { opacity: 0; transform: translateX(-44px); }
+.def-grid.in .layer { opacity: 1; transform: none; transition: opacity .5s calc(var(--d) * 80ms), transform .7s calc(var(--d) * 80ms) cubic-bezier(.2, .8, .2, 1), border-color .25s, background .25s, box-shadow .25s; }
+.def-grid.in .layer.after { opacity: .45; }
+.risk-grid .rk { opacity: 0; transform: scale(.3); }
+.risk-grid.in .rk { opacity: 1; transform: none; transition: transform .5s calc(var(--d) * 45ms) cubic-bezier(.3, 1.6, .5, 1), opacity .3s calc(var(--d) * 45ms); }
+.risk-grid.in .rk:hover { transform: translateY(-2px); transition-delay: 0s; }
+.risk-grid.in .rk.dim { opacity: .18; }
+.model-grid:not(.in) .m-fill { width: 0 !important; }
+.model-grid.in .m-fill { transition-duration: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto { height: auto; }
+  .mf-sticky { position: static; height: auto; padding: 96px 0; }
+  .mf-text .ch { color: var(--text); }
+  .mf-roles span, .mf-q { opacity: 1; transform: none; }
+  .def-grid .layer, .risk-grid .rk { opacity: 1; transform: none; }
+}
+@media (max-width: 980px) {
+  .manifesto { height: 220vh; }
+  .hero-stage { transform: none; }
+}
+@media (hover: none) { .cursor-glow { display: none; } }

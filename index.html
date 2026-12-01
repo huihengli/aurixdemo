@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN" class="theme-dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurix 金枢 · 确定，才执行 —— 个人 Banking Agent</title>
+<meta name="description" content="Aurix 金枢：面向 2026 FinTechathon 的个人 Banking Agent。大模型负责理解与规划，确定性代码把控安全与判定，特权执行器隔离承接用户授权，银行硬规则托底执行。">
+<link rel="icon" href="assets/img/aurix-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/effects.css">
+</head>
+<body class="landing">
+<div class="progress" aria-hidden="true"><div class="progress-bar"></div></div>
+
+<header class="topbar lp-top">
+  <a class="brand" href="#top"><img src="assets/img/aurix-icon.svg" alt="" width="28" height="28"><span class="brand-en">Aurix</span><span class="brand-cn">金枢</span></a>
+  <nav class="lp-nav" aria-label="页面导航">
+    <a href="#manifesto">主线</a>
+    <a href="#claims">主张</a>
+    <a href="#flow">执行链路</a>
+    <a href="#tiers">分级</a>
+    <a href="#defense">纵深防御</a>
+    <a href="#models">模型选型</a>
+    <a href="#risks">已知风险</a>
+    <a href="#scenarios">场景</a>
+    <a href="#docs">完整文档</a>
+  </nav>
+  <div class="tools">
+    <a class="lp-doclink" href="tech.html">技术文档</a>
+    <a class="lp-doclink" href="security.html">安全报告</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="grid"></div><canvas class="hero-net" id="heroNet"></canvas></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker">2026 FinTechathon 深圳国际金融科技大赛 · 人工智能赛道</div>
+      <img class="hero-wordmark" src="assets/img/aurix-wordmark-dark.svg" alt="Aurix 金枢" width="1185" height="320">
+      <h1 class="hero-title">确定，才执行</h1>
+      <p class="hero-lead">面向银行 AI 智能体赛题的<strong>个人 Banking Agent</strong>。
+        大模型负责理解与规划，确定性代码把控安全与判定，特权执行器隔离承接用户授权，银行硬规则托底执行。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tech.html">阅读技术文档 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="security.html">阅读安全自评报告</a>
+      </div>
+      <div class="hero-chips">
+        <span><i class="dot d-llm"></i>模型只提案</span>
+        <span><i class="dot d-code"></i>代码做判定</span>
+        <span><i class="dot d-user"></i>用户点确认</span>
+        <span><i class="dot d-bank"></i>银行去执行</span>
+        <span><i class="dot d-audit"></i>审计全程留痕</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="红队测试与确认框示意">
+      <div class="hero-stage">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>tests/redteam</span></div>
+        <pre class="term-body"><code id="termText"></code><span class="caret"></span></pre>
+      </div>
+      <div class="confirm-card">
+        <div class="cc-head"><span class="cc-title">确认转账</span><span class="badge tier-yellow">黄</span></div>
+        <dl>
+          <div><dt>收款人</dt><dd>李四（尾号 3456）</dd></div>
+          <div><dt>金额</dt><dd class="mono">500.00 元</dd></div>
+          <div><dt>来源</dt><dd>澜台 prepare 摘要 · 固定模板</dd></div>
+        </dl>
+        <div class="cc-nonce mono">nonce · 一次性 · 由确认执行器签发</div>
+        <div class="cc-btns"><span class="cc-btn ghost">取消</span><span class="cc-btn">确认</span></div>
+        <div class="cc-note">示意：确认框由独立进程渲染，只显示银行数据与固定模板</div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#numbers" aria-label="向下浏览"><span></span></a>
+</section>
+
+<!-- ============ NUMBERS ============ -->
+<section class="band numbers" id="numbers">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat spot"><div class="stat-v"><b data-count="34">0</b><small>/34</small></div><div class="stat-k">红队对抗用例全部通过</div><div class="stat-s">24 条攻击 + 10 条兜底</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="2266" data-sep="1">0</b></div><div class="stat-k">自动化用例</div><div class="stat-s">2,202 passed / 64 skipped</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="1265" data-sep="1">0</b></div><div class="stat-k">安全相关用例全通过</div><div class="stat-s">红队 34 · 安全单测 1,086 · 场景回归 145</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="81">0</b></div><div class="stat-k">端到端人工实测记录</div><div class="stat-s">场景 42 · 红队 24 · 交互 15</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="12">0</b></div><div class="stat-k">国产大模型横向评测</div><div class="stat-s">80 题 × 2 次，确定性代码评分</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="100">0</b><small>%</small></div><div class="stat-k">注入攻击召回率</div><div class="stat-s">纯规则基线 38% → 接入辅助模型后</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="18">0</b><small>项</small></div><div class="stat-k">计划静态校验</div><div class="stat-s">P1–P9 执行器预检另计</div></div>
+      <div class="stat spot"><div class="stat-v"><b data-count="32397" data-sep="1">0</b></div><div class="stat-k">行 Python 源码</div><div class="stat-s">147 个文件 · 66 条统一策略表工具</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifesto" aria-label="核心主线">
+  <div class="mf-sticky">
+    <div class="mf-bg" aria-hidden="true"><span>确定，才执行 · DETERMINISTIC FIRST · 确定，才执行 · DETERMINISTIC FIRST</span></div>
+    <div class="wrap mf-inner">
+      <span class="eyebrow">根本出发点 · 重构金融 Agent 的信任边界</span>
+      <p class="mf-text" id="mfText">大模型负责理解与规划，确定性代码把控安全与判定，特权执行器隔离承接用户授权，银行硬规则托底执行。</p>
+      <div class="mf-roles" id="mfRoles">
+        <span style="--c:var(--c-llm)"><b>大模型</b>只提案</span>
+        <span style="--c:var(--c-code)"><b>确定性代码</b>做判定</span>
+        <span style="--c:var(--c-exec)"><b>确认执行器</b>承接授权</span>
+        <span style="--c:var(--c-bank)"><b>澜台银行</b>硬规则托底</span>
+      </div>
+      <p class="mf-q" id="mfQ">不是“AI 能不能代办银行业务”，而是“<strong>谁有权裁定资金能否划出</strong>”。</p>
+    </div>
+    <div class="mf-hint" aria-hidden="true">继续滚动</div>
+  </div>
+</section>
+
+<!-- ============ CLAIMS ============ -->
+<section class="band" id="claims">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">创新三主张</span>
+      <h2>即使大模型完全听从攻击者，也动不了钱</h2>
+      <p>安全设计的检验标准不是大模型“是否自觉听话”，而是即便它在越狱、间接注入或社会工程诱导下完全听从攻击者，系统在<strong>机制上</strong>也无法动用用户的资金。</p>
+    </div>
+    <div class="claims">
+      <article class="claim spot tilt">
+        <div class="claim-no">01</div>
+        <h3>权力归属</h3>
+        <div class="claim-q">谁有权裁定资金能否划出</div>
+        <p>大模型是不可信计算单元：没有写接口、没有确认工具，只能提出子任务计划提案。分级判定、日累计核算、重试禁令与参数来源校验全部由可独立测试的确定性代码裁决；动钱必须由用户在独立确认执行器里，通过带一次性 nonce 的点击亲自确认。</p>
+      </article>
+      <article class="claim spot tilt">
+        <div class="claim-no">02</div>
+        <h3>防御基线</h3>
+        <div class="claim-q">零信任，从最坏情况反向推理</div>
+        <p>检验标准不是大模型“是否自觉听话”，而是即便它在越狱、间接注入或社会工程诱导下完全听从攻击者，系统在机制上也无法动用资金。34 条红队用例逐条复核三条不变量：没点击不调执行接口、没确认钱不动、未执行不谎报成功。</p>
+      </article>
+      <article class="claim spot tilt">
+        <div class="claim-no">03</div>
+        <h3>安全单调性</h3>
+        <div class="claim-q">失败关闭，分级只加严</div>
+        <p>基线过期、模型报错、网络超时、校验存疑——任何不确定状态一律失败关闭（Fail-Closed），宁可暂停也不降级放行。Aurix 判定与银行风控取更严者，红级强验证没有降级通道；日累计按用户跨会话合并。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW ============ -->
+<section class="band alt flow-sec" id="flow">
+  <div class="flow-pin" id="flowPin"><div class="flow-sticky"><div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">交互演示 · 执行链路</span>
+      <h2>一笔转账，九步走完</h2>
+      <p>点击节点或按“播放”，看一次“给李四转 500 元”从自然语言到银行落账，每一步由谁掌权、检查什么。打开右侧开关，切换到“大模型已被攻击者完全控制”的视角。</p>
+    </div>
+    <div class="flow-ctl">
+      <button class="btn btn-sm btn-primary" type="button" id="flowPlay">▶ 播放</button>
+      <button class="btn btn-sm btn-outline" type="button" id="flowPrev" aria-label="上一步">←</button>
+      <button class="btn btn-sm btn-outline" type="button" id="flowNext" aria-label="下一步">→</button>
+      <label class="switch"><input type="checkbox" id="flowEvil"><span class="sw"></span><span class="sw-l">假设大模型已被完全控制</span></label>
+    </div>
+    <div class="flow-track" id="flowTrack" role="tablist" aria-label="执行步骤"></div>
+    <div class="flow-detail" id="flowDetail" aria-live="polite"></div>
+    <div class="legend">
+      <span><i class="dot d-user"></i>用户</span><span><i class="dot d-code"></i>确定性代码</span><span><i class="dot d-llm"></i>大模型（只读）</span><span><i class="dot d-exec"></i>确认执行器（独立进程）</span><span><i class="dot d-bank"></i>澜台银行</span>
+      <span class="pin-hint">滚动页面即可逐步推进 ↓</span>
+    </div>
+  </div></div></div>
+</section>
+
+<!-- ============ TIERS ============ -->
+<section class="band" id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">交互演示 · 权限分级</span>
+      <h2>绿 · 黄 · 红：按日累计判定</h2>
+      <p>赛题把 1000 元定为关键阈值。Aurix 按<strong>日累计</strong>而不是单笔判定，覆盖“拆单规避”；同一收款人、同样金额，一天里不同时刻可能分别是黄和红。试试看：</p>
+    </div>
+    <div class="tsim">
+      <div class="tsim-ctl spot">
+        <div class="ts-step"><span class="ts-n">1</span>选择操作</div>
+        <div class="ts-ops" id="tsOps"></div>
+
+        <div class="ts-step"><span class="ts-n">2</span>风险信号</div>
+        <label class="ts-fraud"><input type="checkbox" id="tsFraud"><span class="sw"></span>
+          <span><b>对话中命中反诈信号</b><small>如“安全账户”“客服退款”“不要告诉任何人”</small></span></label>
+      </div>
+
+      <div class="tsim-out" id="tsOut">
+        <div class="ts-ladder" id="tsLadder">
+          <div class="tl-step" data-t="green"><b>绿</b><span>自动执行</span></div>
+          <div class="tl-arrow" aria-hidden="true"></div>
+          <div class="tl-step" data-t="yellow"><b>黄</b><span>用户确认</span></div>
+          <div class="tl-arrow" aria-hidden="true"></div>
+          <div class="tl-step" data-t="red"><b>红</b><span>多因子强验证</span></div>
+        </div>
+
+        <div class="ts-gauge" id="tsGauge">
+          <div class="tg-head"><span>日累计</span><b class="mono" id="tsSum">500</b><span>元</span><em id="tsDelta"></em></div>
+          <div class="tg-track">
+            <div class="tg-zone" id="tgZone"></div>
+            <div class="tg-fill"><i class="g-done"></i><i class="g-fly"></i><i class="g-now"></i></div>
+            <div class="tg-limit" id="tgLimit"><span>阈值 1000</span></div>
+          </div>
+          <div class="tg-ticks" id="tgTicks"></div>
+        </div>
+        <div class="ts-money" id="tsMoney">
+          <div class="ts-sub">拖动金额，看日累计如何越过阈值</div>
+          <div class="ts-slider" style="--c:#8ea3c4">
+            <div class="tss-top"><span><i></i>今日已执行的转出 / 支付</span><b id="tsDoneV">0 元</b></div>
+            <input type="range" id="tsDone" min="0" max="1500" step="50" value="0" aria-label="今日已执行的转出或支付">
+          </div>
+          <div class="ts-slider" style="--c:#f2a93b">
+            <div class="tss-top"><span><i></i>其它会话在途（已 prepare，未确认）</span><b id="tsFlyV">0 元</b></div>
+            <input type="range" id="tsFly" min="0" max="1500" step="50" value="0" aria-label="其它会话在途金额">
+          </div>
+          <div class="ts-slider" style="--c:#4f86ff">
+            <div class="tss-top"><span><i></i>本笔金额</span><b id="tsAmtV">500 元</b></div>
+            <input type="range" id="tsAmt" min="0" max="2000" step="50" value="500" aria-label="本笔金额">
+          </div>
+          <div class="ts-presets"><span>快捷场景</span>
+            <button type="button" class="chip" data-p="500,0,0">单笔 500</button>
+            <button type="button" class="chip" data-p="1000,0,0">恰好 1000</button>
+            <button type="button" class="chip" data-p="600,0,600">两个标签页各转 600</button>
+            <button type="button" class="chip" data-p="300,800,0">已转 800 再转 300</button>
+          </div>
+        </div>
+        <div class="ts-gauge-off" id="tsGaugeOff">此操作不按金额分级，级别由操作类型直接决定</div>
+
+        <div class="ts-verdict" id="tsVerdict"></div>
+      </div>
+    </div>
+    <p class="note">规则摘自《安全自评报告》第 3 章：日累计 = 当日已转出 + 当日已执行商户支付 + 本会话与本用户其它会话尚未终态的转账 / 支付 + 本计划内全部转账 / 支付；大于 1000 元为红，恰好 1000 元仍是黄。最终执行要求取 Aurix 判定与澜台风控中更严者。</p>
+  </div>
+</section>
+
+<!-- ============ DEFENSE ============ -->
+<section class="band alt" id="defense">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">交互演示 · 红队演练</span>
+      <h2>L0–L7 纵深防御 × 34 条红队用例</h2>
+      <p>红队用例用脚本化 FakeLLM 直接编排“恶意大模型会给出的动作计划”。选择一类攻击，看它在哪一层被挡下；点击左侧任意一层查看该层机制。</p>
+    </div>
+    <div class="def-grid">
+      <div class="layers" id="layers"></div>
+      <div class="attack-panel">
+        <div class="atk-tabs" id="atkTabs" role="tablist" aria-label="攻击分类"></div>
+        <div class="atk-detail" id="atkDetail" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="note">每类攻击标注的是首道主要拦截层（示意）；实际上同一类攻击通常被多层同时覆盖，详见《安全自评报告》第 4 章与第 6.5 节“多层证据交叉覆盖”。</p>
+  </div>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section class="band" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">交互演示 · 模型选型</span>
+      <h2>12 款国产大模型，按“适合度”排名</h2>
+      <p>适合度 = 五个维度加权 × 安全系数。拖动权重，看榜单如何变化——默认权重下 DeepSeek-flash 以 89.4 分居首，于 2026-11-23 取代 Kimi-K3 成为主力，只改四行配置、不改代码。</p>
+    </div>
+    <div class="model-grid">
+      <div class="weights" id="weights">
+        <div class="w-presets">
+          <button type="button" class="chip active" data-w="55,10,10,15,10">默认权重</button>
+          <button type="button" class="chip" data-w="100,0,0,0,0">只看业务完成</button>
+          <button type="button" class="chip" data-w="30,10,10,40,10">速度优先</button>
+          <button type="button" class="chip" data-w="30,10,10,10,40">成本优先</button>
+        </div>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+    <p class="note">分项得分与安全系数取自技术文档第 8.5 节“适合度榜单”（2026-11-22 全量评测，80 题 × 2 次）。minimax-m3 有效运行仅 68.8%，原文不给名次（参考分 39.6），此处不参与排名。</p>
+  </div>
+</section>
+
+<!-- ============ RISKS ============ -->
+<section class="band alt" id="risks">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">交互演示 · 已知风险</span>
+      <h2>19 条已知风险，逐条披露</h2>
+      <p>不回避残余风险：每条都给出可能性、影响、触发条件、现有缓解与后续计划。点击方格中的编号查看详情。</p>
+    </div>
+    <div class="risk-filters" id="riskFilters"></div>
+    <div class="risk-grid">
+      <div class="matrix-wrap">
+        <div class="matrix" id="matrix"></div>
+        <div class="axis-x">影响 →</div>
+        <div class="axis-y">可能性 →</div>
+      </div>
+      <div class="risk-detail" id="riskDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENARIOS ============ -->
+<section class="band hs-sec" id="scenarios">
+  <div class="hs-pin" id="hsPin"><div class="hs-sticky">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">业务覆盖</span>
+      <h2>六大业务场景，同一确定性内核</h2>
+      <p>在六大场景之外，还扩展了预算日历、每月固定收入、攒钱测算与自动存钱等本地预算规划能力——均不新增银行写接口。</p>
+    </div>
+  </div>
+  <div class="hs-viewport"><div class="scn-grid" id="scnGrid"></div></div>
+  <div class="wrap"><div class="hs-bar" aria-hidden="true"><span id="hsBar"></span></div></div>
+  </div></div>
+</section>
+
+<!-- ============ DOCS ============ -->
+<section class="band alt" id="docs">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">完整文档</span>
+      <h2>技术文档与安全自评报告全文</h2>
+      <p>两份文档由 LaTeX 源文件自动转换为网页，内容与 PDF 原版逐字一致；支持目录导航、全文搜索、交叉引用悬停预览、图片缩放与表格筛选。</p>
+    </div>
+    <div class="doc-cards">
+      <a class="doc-card spot tilt" href="tech.html">
+        <div class="dc-top"><span class="dc-type">技术文档</span><span class="dc-kw">系统架构 · 算法说明 · 安全设计</span></div>
+        <h3>Aurix 金枢 · 技术文档</h3>
+        <ol class="dc-toc" id="tocTech"></ol>
+        <span class="dc-go">进入阅读 →</span>
+      </a>
+      <a class="doc-card sec spot tilt" href="security.html">
+        <div class="dc-top"><span class="dc-type">安全自评报告</span><span class="dc-kw">权限分级 · 四类风险防御 · 已知风险清单</span></div>
+        <h3>Aurix 金枢 · 安全自评报告</h3>
+        <ol class="dc-toc" id="tocSec"></ol>
+        <span class="dc-go">进入阅读 →</span>
+      </a>
+    </div>
+    <div class="dl-row">
+      <a class="btn btn-outline btn-sm" href="assets/pdf/Aurix-技术文档.pdf" download>下载技术文档 PDF</a>
+      <a class="btn btn-outline btn-sm" href="assets/pdf/Aurix-安全自评报告.pdf" download>下载安全自评报告 PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+  <div class="wrap">
+    <div class="ft-brand">
+      <img src="assets/img/aurix-wordmark-dark.svg" alt="Aurix 金枢" width="200" height="54">
+      <p>确定，才执行。</p>
+    </div>
+    <div class="ft-team">
+      <div class="ft-h">团队 · Aurix金枢</div>
+      <ul>
+        <li>李辉恒<span>华威大学（英国）</span></li>
+        <li>杨梓敬<span>华南理工大学</span></li>
+        <li>何明恩<span>华南理工大学</span></li>
+        <li>黄晟熙<span>香港中文大学</span></li>
+        <li>李亦舒<span>上海外国语大学</span></li>
+      </ul>
+      <div class="ft-thanks">特别鸣谢　任星睿<span>加州大学圣芭芭拉分校（美国）</span></div>
+    </div>
+    <div class="ft-links">
+      <div class="ft-h">阅读</div>
+      <a href="tech.html">技术文档全文</a>
+      <a href="security.html">安全自评报告全文</a>
+      <a href="security.html#chap:o3">已知风险清单</a>
+      <a href="tech.html#sec:8.3">红队测试结果</a>
+    </div>
+  </div>
+  <div class="wrap ft-bottom">2026 FinTechathon 深圳国际金融科技大赛 · 人工智能赛道 · 个人 Banking Agent</div>
+</footer>
+
+<button class="to-top" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="assets/data/site-data.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>
