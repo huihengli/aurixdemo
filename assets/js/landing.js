@@ -748,4 +748,80 @@
     }, { passive: true });
     document.addEventListener('pointerleave', function () { untilt(tiltEl); tiltEl = null; });
   }
+
+  /* ======================================================
+     9. 页脚「写在最后」弹窗
+     ====================================================== */
+  (function epilogueModal() {
+    var trigger = $('#epilogueOpen'), modal = $('#epilogueModal');
+    if (!trigger || !modal) return;
+    var closeBtn = $('.ep-close', modal), bodyEl = $('.ep-body', modal);
+    var closeTimer = 0, isOpen = false, touchY = 0;
+    function canScrollBody(dy) {
+      if (!bodyEl || bodyEl.scrollHeight <= bodyEl.clientHeight + 1) return false;
+      if (dy < 0 && bodyEl.scrollTop <= 0) return false;
+      if (dy > 0 && bodyEl.scrollTop + bodyEl.clientHeight >= bodyEl.scrollHeight - 1) return false;
+      return true;
+    }
+    function onWheel(e) {
+      if (!bodyEl || !bodyEl.contains(e.target) || !canScrollBody(e.deltaY)) e.preventDefault();
+    }
+    function onTouchStart(e) {
+      if (e.touches && e.touches.length) touchY = e.touches[0].clientY;
+    }
+    function onTouchMove(e) {
+      if (!e.touches || !e.touches.length) return;
+      var dy = touchY - e.touches[0].clientY;
+      touchY = e.touches[0].clientY;
+      if (!bodyEl || !bodyEl.contains(e.target) || !canScrollBody(dy)) e.preventDefault();
+    }
+    function onKeyDown(e) {
+      if (e.key === 'Escape') { closeModal(); return; }
+      var k = e.key, step = { ArrowUp: -40, ArrowDown: 40, PageUp: -240, PageDown: 240, Home: -1e6, End: 1e6 };
+      if (k === ' ' && !(e.target && /^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) {
+        step[' '] = e.shiftKey ? -240 : 240;
+      }
+      if (k in step) {
+        e.preventDefault();
+        if (bodyEl) {
+          if (k === 'Home') bodyEl.scrollTop = 0;
+          else if (k === 'End') bodyEl.scrollTop = bodyEl.scrollHeight;
+          else bodyEl.scrollBy({ top: step[k], behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+    }
+    function lockScroll() {
+      window.addEventListener('wheel', onWheel, { passive: false });
+      window.addEventListener('touchstart', onTouchStart, { passive: true });
+      window.addEventListener('touchmove', onTouchMove, { passive: false });
+      document.addEventListener('keydown', onKeyDown);
+    }
+    function unlockScroll() {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('keydown', onKeyDown);
+    }
+    function openModal() {
+      if (isOpen) return;
+      isOpen = true;
+      clearTimeout(closeTimer);
+      modal.hidden = false;
+      lockScroll();
+      void modal.offsetWidth;
+      modal.classList.add('open');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+    function closeModal() {
+      if (!isOpen) return;
+      isOpen = false;
+      modal.classList.remove('open');
+      unlockScroll();
+      if (reduce) { modal.hidden = true; }
+      else { closeTimer = setTimeout(function () { modal.hidden = true; }, 260); }
+      trigger.focus({ preventScroll: true });
+    }
+    trigger.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+    modal.addEventListener('click', function (e) { if (e.target.closest('[data-ep-close]')) closeModal(); });
+  })();
 })();

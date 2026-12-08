@@ -368,8 +368,35 @@
       <a href="tech.html#sec:8.3">红队测试结果</a>
     </div>
   </div>
-  <div class="wrap ft-bottom">2026 FinTechathon 深圳国际金融科技大赛 · 人工智能赛道 · 个人 Banking Agent</div>
+  <div class="wrap ft-bottom">2026 FinTechathon 深圳国际金融科技大赛 · 人工智能赛道 · 个人 Banking Agent · <a href="#epilogue" class="ft-epilogue-link" id="epilogueOpen" aria-haspopup="dialog" aria-controls="epilogueModal">写在最后</a></div>
 </footer>
+
+<!-- ============ 写在最后 弹窗 ============ -->
+<div class="ep-modal" id="epilogueModal" role="dialog" aria-modal="true" aria-labelledby="epilogueTitle" hidden>
+  <div class="ep-backdrop" data-ep-close></div>
+  <div class="ep-dialog" role="document">
+    <div class="ep-head">
+      <div>
+        <span class="ep-eyebrow">AURIX 金枢 · EPILOGUE</span>
+        <h2 class="ep-title" id="epilogueTitle">写在最后</h2>
+      </div>
+      <button class="ep-close" type="button" data-ep-close aria-label="关闭弹窗">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="ep-body">
+      <!-- ▼▼▼ 在这里填写「写在最后」的正文内容（支持 p / h3 / blockquote / ul / ol / strong / a / code / hr 等标签） ▼▼▼ -->
+      <p>这个项目的名字虽然是我提出来的，但是并不是我定下来的，也不是现在Aurix团队的任何一个人定下来的。虽然这里面有冲突，有理念不合，但是我觉得可能这也是这个项目本身的一环吧。<br>
+        这个项目是一个特别大的项目，不压缩的话总共有400+MB，我们在开发之初就做好了部分工程规范，后续也陆续做了补充。包括但不限于git版本控制，分支与PR，开发计划文档，后续补充的持续集成CI（包括质量门禁和安全），branch ruleset等。其实我们到现在也依然是有bug可以去修，也有一些功能可以做优化，包括但不限于我已知的预算规划和双模型orchestrator架构等。那就等有缘再改吧。<br>
+        我觉得项目本身已经没有太多的遗憾了，这个项目说实话真的非常超出我的预期，尤其是安全方面的考量和设计。可能更多遗憾是在于后期的迭代和决赛的呈现吧，以及一些更多公开benchmark的安全测试。我觉得这个项目做了很多很多用户看不到的工作，我们会更需要一个懂得怎样让用户认可我们技术的产品经理。<br>
+        最后感谢Claude, ChatGPT, Gemini, DeepSeek, Xiaomi Mimo, GLM, Qwen等模型参与开发和材料撰写。感谢杨晨晨女士为本项目的第一版宣传视频配音，虽然最后综合考量之后没有采纳。感谢杨杰烽先生、秦子尧先生、杨钧尧先生、丁文治权先生（名字不分先后顺序）参与配音工作筹备。</p>
+    </div>
+    <div class="ep-foot">
+      <span class="ep-sign">Aurix金枢 李辉恒 · 2026</span>
+      <button class="btn btn-sm btn-outline" type="button" data-ep-close>关闭</button>
+    </div>
+  </div>
+</div>
 
 <button class="to-top" type="button" aria-label="回到顶部">
   <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 14l6-6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
