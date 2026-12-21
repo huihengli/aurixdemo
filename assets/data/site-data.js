@@ -58,7 +58,7 @@ window.AURIX_DATA = {
    "num": "第 8 章",
    "title": "测试方案与结果",
    "id": "chap:8",
-   "sections": 8
+   "sections": 9
   },
   {
    "num": "第 9 章",
