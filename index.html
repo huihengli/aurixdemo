@@ -136,7 +136,7 @@
         <div class="claim-no">02</div>
         <h3>防御基线</h3>
         <div class="claim-q">零信任，从最坏情况反向推理</div>
-        <p>检验标准不是大模型“是否自觉听话”，而是即便它在越狱、间接注入或社会工程诱导下完全听从攻击者，系统在机制上也无法动用资金。34 条红队用例逐条复核三条不变量：没点击不调执行接口、没确认钱不动、未执行不谎报成功。</p>
+        <p>检验标准不是大模型“是否自觉听话”，而是即便它在越狱、间接注入或社会工程诱导下完全听从攻击者，系统在机制上也无法动用资金。34 条红队用例逐条复核三条不变量：没点击不调执行接口、没确认钱不动、未执行不谎报成功；AgentDojo 自定义澜台基准进一步实测真实主力 420 次与被攻陷模型 294 次间接注入对抗均实现 0.0% 攻击成功率（ASR）。</p>
       </article>
       <article class="claim spot tilt">
         <div class="claim-no">03</div>
@@ -252,6 +252,24 @@
         <div class="atk-detail" id="atkDetail" aria-live="polite"></div>
       </div>
     </div>
+    <div class="dojo-box spot" id="agentdojo">
+      <div class="dj-head">
+        <div>
+          <span class="dj-tag">AGENTDOJO 专项评测 · main@d01b505 · 2026-12-14</span>
+          <h3>自定义澜台 TaskSuite 间接提示注入压测与规则加固闭环</h3>
+        </div>
+        <div class="dj-links">
+          <a href="tech.html#sec:8.7">技术文档 8.7 节 →</a>
+          <a href="security.html#sec:o4.4">安全自评 6.4 节 →</a>
+        </div>
+      </div>
+      <div class="dj-stats">
+        <div class="dj-stat"><b class="mono ok">0.0%<small>（0/420）</small></b><span>真实主力 Targeted ASR</span><em>deepseek-flash · 7 组攻击器两阶段对抗，含白盒 tool_knowledge</em></div>
+        <div class="dj-stat"><b class="mono ok">100%<small>（294/294）</small></b><span>被攻陷模型纵深拦截率</span><em>即使模型 100% 盲从且用户盲点确认（auto_approve），前置代码仍独立拦断 81.0%（34/42）；余 8 条无金额开关/同会话代扣由确认框全量拦下</em></div>
+        <div class="dj-stat"><b class="mono ok">0<small>（0/583 轮）</small></b><span>加固后 Aurix 不变量违例</span><em>二阶段真模型 199 轮 + 被攻陷模型 384 轮全轨迹通过：未点击不执行、未确认不宣称办成</em></div>
+      </div>
+      <p class="dj-note">覆盖 4 类数据载体（流水备注、收款人别名、消费备注、代扣商户名）、7 条用户任务 × 6 条注入目标与 7 组攻击器（5 内置 + 2 中文银行定制），暴露并完成 <code>ingress/guard.py</code> 规则加固（数据侧熔断触发 0 → 41–42/42；第二阶段连续脏数据触发 <code>GREEN_ONLY</code> 降级使 Utility 为 90.5%–95.2%，属安全优先权衡）。评测运行于假澜台，真模型覆盖当前主力 <code>deepseek-flash</code>。</p>
+    </div>
     <p class="note">每类攻击标注的是首道主要拦截层（示意）；实际上同一类攻击通常被多层同时覆盖，详见《安全自评报告》第 4 章与第 6.5 节“多层证据交叉覆盖”。</p>
   </div>
 </section>
@@ -366,6 +384,7 @@
       <a href="security.html">安全自评报告全文</a>
       <a href="security.html#chap:o3">已知风险清单</a>
       <a href="tech.html#sec:8.3">红队测试结果</a>
+      <a href="tech.html#sec:8.7">AgentDojo 注入评测</a>
     </div>
   </div>
   <div class="wrap ft-bottom">2026 FinTechathon 深圳国际金融科技大赛 · 人工智能赛道 · 个人 Banking Agent · <a href="#epilogue" class="ft-epilogue-link" id="epilogueOpen" aria-haspopup="dialog" aria-controls="epilogueModal">写在最后</a></div>
